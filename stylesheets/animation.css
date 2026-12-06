@@ -8,39 +8,16 @@
   }
 }
 @keyframes cube-stroke {
-  0% {
+  from {
     background-position-x: 0;
   }
-  11% {
-    background-position-x: -170px;
-  }
-  22% {
-    background-position-x: -340px;
-  }
-  33% {
-    background-position-x: -510px;
-  }
-  44% {
-    background-position-x: -1020px;
-  }
-  55% {
-    background-position-x: -2040px;
-  }
-  66% {
-    background-position-x: -4080px;
-  }
-  77% {
-    background-position-x: -8160px;
-  }
-  88% {
-    background-position-x: -16320px;
-  }
-  100% {
-    background-position-x: -32640px;
+  to {
+    background-position-x: -1360px;
   }
 }
+
 .cube-stroke {
   animation:
-    cube-stroke 6s linear infinite,
-    cube-stroke 0.6s infinite steps(9, jump-none);
+    cube-move 6s linear infinite,
+    cube-stroke 1.2s steps(9, jump-none) infinite;
 }
