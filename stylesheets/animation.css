@@ -19,5 +19,5 @@
 .cube-stroke {
   animation:
     cube-move 6s linear infinite,
-    cube-stroke 1.2s steps(9) infinite;
+    cube-stroke 1s steps(9, jump-none) infinite;
 }
