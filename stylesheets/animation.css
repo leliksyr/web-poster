@@ -1,5 +1,5 @@
 /* строка с кубами */
-@keyframes cube-move {
+/* @keyframes cube-move {
   0% {
     margin-left: -170px;
   }
@@ -20,4 +20,4 @@
   animation:
     cube-move 6s linear infinite,
     cube-stroke 1s steps(9, jump-none) infinite;
-}
+} */
