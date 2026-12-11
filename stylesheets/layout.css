@@ -29,9 +29,9 @@ body {
   overflow: hidden;
 
   background-image: url("../images/net1.png");
-  background-size: 100% 100%;
+  background-size: 95.49% 88.18%;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: 2.22vw 2.5vw;
 }
 
 /* Красный прямоугольник */
@@ -122,14 +122,12 @@ body {
 
 .title_block {
   position: absolute;
-  top: 50%;
+  top: 49.1%;
   left: 50%;
   transform: translate(-50%, -50%);
 
   width: 83.5%;
   height: 21.94%;
-
-  background-color: white;
 
   display: flex;
   justify-content: center;
