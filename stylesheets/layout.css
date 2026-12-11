@@ -1,1 +1,86 @@
-font-family: "AKOutsider", sans-serif;
+@font-face {
+  font-family: "AKOutsider";
+  src: url("../fonts/AKOutsiderUnicaseTrial-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Общие настройки */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: white;
+  font-family: "AKOutsider", sans-serif;
+}
+
+/* Первый экран */
+
+.first_screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Сетка */
+
+.first_screen {
+  background-image: url(../images/net1.png);
+}
+
+/* Красный прямоугольник */
+
+.red_rectangle {
+  background-color: #ec2727;
+}
+
+/* Зеленый прямоугольник */
+
+.green_rectangle {
+  background-color: #82f678;
+}
+
+/* Голубой прямоугольник */
+
+.blue_rectangle {
+  background-color: #46c9ea;
+}
+
+/* Темно-синий прямоугольник */
+
+.navy_rectangle {
+  background-color: #0e0e6e;
+}
+
+/* Желтый прямоугольник */
+
+.yellow_rectangle {
+  background-color: #ffba1a;
+}
+
+/* Розовый прямоугольник */
+
+.pink_rectangle {
+  background-color: #fdb9dd;
+}
+
+/* Ярко-розовый прямоугольник */
+
+.dark_pink_rectangle {
+  background-color: #df0091;
+}
+
+/* Заголовок */
+
+.momentum {
+  font-family: "AKOutsider", sans-serif;
+  font-weight: 600;
+  font-size: 8.33vw;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
