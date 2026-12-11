@@ -1,3 +1,5 @@
+/* Подключение шрифта */
+
 @font-face {
   font-family: "AKOutsider";
   src: url("../fonts/AKOutsiderUnicaseTrial-SemiBold.ttf") format("truetype");
@@ -18,60 +20,120 @@ body {
   font-family: "AKOutsider", sans-serif;
 }
 
-/* Первый экран */
+/* Первый экран и сетка */
 
 .first_screen {
   position: relative;
   width: 100%;
+  height: 48.75vw;
   overflow: hidden;
-}
 
-/* Сетка */
-
-.first_screen {
-  background-image: url(../images/net1.png);
+  background-image: url("../images/net1.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* Красный прямоугольник */
 
 .red_rectangle {
+  position: absolute;
   background-color: #ec2727;
+
+  width: 11.94%;
+  height: 11.11%;
+  left: 8.19%;
+  top: 16.1%;
 }
 
-/* Зеленый прямоугольник */
+/* Зелёный прямоугольник */
 
 .green_rectangle {
+  position: absolute;
   background-color: #82f678;
+
+  width: 11.88%;
+  height: 21.94%;
+  left: 38.06%;
+  top: 5.13%;
 }
 
 /* Голубой прямоугольник */
 
 .blue_rectangle {
+  position: absolute;
   background-color: #46c9ea;
+
+  width: 11.88%;
+  height: 10.83%;
+  left: 67.85%;
+  top: 71.37%;
 }
 
-/* Темно-синий прямоугольник */
+/* Тёмно-синий прямоугольник */
 
 .navy_rectangle {
+  position: absolute;
   background-color: #0e0e6e;
+
+  width: 6.6%;
+  height: 11.11%;
+  left: 8.13%;
+  top: 60.26%;
 }
 
-/* Желтый прямоугольник */
+/* Жёлтый прямоугольник */
 
 .yellow_rectangle {
+  position: absolute;
   background-color: #ffba1a;
+
+  width: 5.9%;
+  height: 21.94%;
+  left: 38.06%;
+  top: 60.26%;
 }
 
 /* Розовый прямоугольник */
 
 .pink_rectangle {
+  position: absolute;
   background-color: #fdb9dd;
+
+  width: 11.94%;
+  height: 21.94%;
+  left: 85.76%;
+  top: 60.26%;
 }
 
 /* Ярко-розовый прямоугольник */
 
 .dark_pink_rectangle {
+  position: absolute;
   background-color: #df0091;
+
+  width: 5.97%;
+  height: 21.94%;
+  left: 91.74%;
+  top: 16.24%;
+}
+
+/* Блок с заголовком */
+
+.title_block {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 83.5%;
+  height: 21.94%;
+
+  background-color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Заголовок */
