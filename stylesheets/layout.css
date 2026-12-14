@@ -442,7 +442,6 @@ body {
     white 43.4% 44%,
     var(--green) 44%
   );
-  border-bottom: calc(19 * var(--u)) solid black;
 }
 
 .lab_caption > span:nth-child(2) {
@@ -453,7 +452,6 @@ body {
     white 52% 52.6%,
     var(--orange) 52.6%
   );
-  border-bottom: calc(19 * var(--u)) solid black;
 }
 
 .lab_caption > span:nth-child(2) .lab_caption_word {
@@ -522,7 +520,36 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(32 * var(--u)) calc(24 * var(--u));
 }
-
+.m-1 {
+  background-image: url(../images/poster/M.png);
+  width: 245;
+  height: 246;
+}
+.o {
+  background-image: url(../images/poster/O.png);
+  width: 245;
+  height: 246;
+}
+.m-2 {
+  background-image: url(../images/poster/M_yellow.png);
+  width: 245;
+  height: 246;
+}
+.e {
+  background-image: url(../images/poster/E.png);
+  width: 245;
+  height: 246;
+}
+.n {
+  background-image: url(../images/poster/H.png);
+  width: 245;
+  height: 246;
+}
+.t {
+  background-image: url(../images/poster/T.png);
+  width: 245;
+  height: 246;
+}
 .letter_tiles img {
   display: block;
   width: 100%;
