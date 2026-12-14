@@ -129,6 +129,9 @@
     animation: travel_right var(--duration) linear infinite;
   }
 }
+.cube_strip_track:hover {
+  animation-play-state: paused;
+}
 .cube_view img {
   width: 100%;
   height: auto;
@@ -146,7 +149,7 @@
   stroke: black;
   stroke-width: 2.4;
   stroke-linejoin: round;
-  transition: opacity 0.15s;
+  transition: opacity 1s;
 }
 @keyframes cube_frames {
   from {
@@ -567,8 +570,39 @@
 .record_disc:hover {
   animation-play-state: paused;
 }
-.letter_tiles .m-1:hover {
-  transform: url(../images/poster/green_rectangle_M.png);
+.letter_tiles .m-1 {
+  position: relative;
+}
+
+.letter_tiles .m-1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/green_rectangle_M.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.letter_tiles .m-1:hover::after {
+  opacity: 1;
+}
+.letter_tiles .o {
+  position: relative;
+}
+
+.letter_tiles .o::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/navy_rectangle_O.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.letter_tiles .o:hover::after {
+  opacity: 1;
 }
 @keyframes gallery_ring_breathe {
   0%,
