@@ -567,3 +567,36 @@
 .record_disc:hover {
   animation-play-state: paused;
 }
+.m_1:hover {
+  transform: url(../images/poster/green_rectangle_M.png);
+}
+@keyframes gallery_ring_breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.65, 0.75);
+  }
+}
+
+@keyframes gallery_wave_squeeze {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery_ring_stack span {
+    animation: gallery_ring_breathe 3s ease-in-out infinite;
+    animation-delay: calc(var(--ring-index) * -0.15s);
+  }
+
+  .gallery_wave_group {
+    animation: gallery_wave_squeeze 3s ease-in-out infinite;
+  }
+}
