@@ -550,15 +550,12 @@ body {
   width: 245;
   height: 246;
 }
-.letter_tiles img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: top;
+.letter_tiles > div {
+  aspect-ratio: 245 / 246;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-
 .gallery_art {
   display: grid;
   grid-template-columns: 236fr 236fr 356fr;
@@ -632,6 +629,11 @@ body {
   left: calc(423 * var(--u));
   width: calc(116 * var(--u));
   height: auto;
+}
+.record_disc {
+  height: 10rem;
+  width: 10rem;
+  background-image: url(../images/poster/disk.png);
 }
 
 .poster_footer {

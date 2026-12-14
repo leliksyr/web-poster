@@ -49,36 +49,36 @@
 /* Анимации прямоугольников */
 
 .red_rectangle {
-  animation: slide_left 1.4s ease-out both;
+  animation: slide_left 2s ease-out both;
 }
 
 .green_rectangle {
-  animation: slide_top 1.4s ease-out both;
+  animation: slide_top 2s ease-out both;
   animation-delay: 0.1s;
 }
 
 .blue_rectangle {
-  animation: slide_bottom 1.4s ease-out both;
+  animation: slide_bottom 2s ease-out both;
   animation-delay: 0.5s;
 }
 
 .navy_rectangle {
-  animation: slide_left 1.4s ease-out both;
+  animation: slide_left 2s ease-out both;
   animation-delay: 0.3s;
 }
 
 .yellow_rectangle {
-  animation: slide_bottom 1.4s ease-out both;
+  animation: slide_bottom 2s ease-out both;
   animation-delay: 0.4s;
 }
 
 .pink_rectangle {
-  animation: slide_right 1.4s ease-out both;
+  animation: slide_right 2s ease-out both;
   animation-delay: 0.6s;
 }
 
 .dark_pink_rectangle {
-  animation: slide_right 1.4s ease-out both;
+  animation: slide_right 2s ease-out both;
   animation-delay: 0.2s;
 }
 
@@ -107,7 +107,7 @@
 }
 #memories-title .moving_line > span {
   flex: none;
-  padding-right: 0.4em;
+  padding-right: 0.4rem;
 }
 .poster_footer .moving_line {
   --offset: -25%;
@@ -148,6 +148,21 @@
   stroke-linejoin: round;
   transition: opacity 0.15s;
 }
+@keyframes cube_frames {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(-8 * var(--cube_slot));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cube_strip_set span {
+    animation: cube_frames var(--frame_cycle) steps(9, jump-none) infinite;
+    animation-delay: calc(var(--frame) * var(--frame_cycle) / -9);
+  }
+}
 .senses_list li {
   place-items: stretch;
 }
@@ -182,8 +197,8 @@
 .memory_copy {
   border-color: black;
   transition:
-    background-color 0.25s,
-    color 0.25s;
+    background-color 0.5s,
+    color 0.5s;
 }
 .memory_copy:hover {
   background: black;
@@ -234,22 +249,9 @@
 }
 .eye_sheet i:hover {
   color: var(--iris);
+  transition: color 0.2s ease-in-out 0.2s;
 }
-.record_disc {
-  position: absolute;
-  height: 90%;
-  aspect-ratio: 1;
-  top: 5%;
-  left: 6%;
-  border-radius: 50%;
 
-  background: repeating-radial-gradient(
-    circle,
-    black 0 2.4%,
-    #888 2.5% 2.8%,
-    black 2.9% 3.3%
-  );
-}
 #emotions-title {
   padding-bottom: 0.16em;
 }
@@ -264,20 +266,16 @@
 }
 @keyframes tonearm {
   0%,
-  8%,
   100% {
     rotate: 0deg;
   }
-  28% {
-    rotate: 47deg;
-  }
-  78% {
+  50% {
     rotate: 60deg;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .gallery_record img {
-    animation: tonearm 10s ease-in-out infinite;
+    animation: tonearm 6s ease-in-out infinite;
   }
 }
 @property --split {
