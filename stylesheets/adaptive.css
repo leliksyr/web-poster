@@ -1,0 +1,348 @@
+/* Планшетный макет Figma, 768 px. */
+@media (max-width: 1023px) {
+  .poster {
+    --u: calc(100cqw / 768);
+  }
+
+  .first_screen {
+    height: calc(424 * var(--u));
+    background-position: calc(32 * var(--u)) calc(16 * var(--u));
+    background-size: calc(703 * var(--u)) calc(375 * var(--u));
+  }
+
+  .first_screen .red_rectangle {
+    inset: 14.86% auto auto 9.77%;
+    width: 11.59%;
+    height: 10.85%;
+  }
+
+  .first_screen .green_rectangle {
+    inset: 3.77% auto auto 38.41%;
+    width: 11.46%;
+    height: 21.93%;
+  }
+
+  .first_screen .blue_rectangle {
+    inset: 70.05% auto auto 67.06%;
+    width: 11.46%;
+    height: 11.08%;
+  }
+
+  .first_screen .navy_rectangle {
+    inset: 58.96% auto auto 9.64%;
+    width: 6.51%;
+    height: 11.08%;
+  }
+
+  .first_screen .yellow_rectangle {
+    inset: 58.96% auto auto 38.41%;
+    width: 5.73%;
+    height: 22.17%;
+  }
+
+  .first_screen .pink_rectangle {
+    inset: 58.96% auto auto 84.38%;
+    width: 11.33%;
+    height: 22.17%;
+  }
+
+  .first_screen .dark_pink_rectangle {
+    inset: 14.86% auto auto 90.23%;
+    width: 5.47%;
+    height: 22.17%;
+  }
+
+  .title_block {
+    top: 47.17%;
+  }
+
+  .momentum {
+    font-size: calc(60 * var(--u));
+  }
+
+  .poster_band {
+    height: calc(55 * var(--u));
+    font-size: calc(30 * var(--u));
+  }
+
+  .memory_cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(8 * var(--u)) calc(4 * var(--u));
+    padding: calc(4 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u));
+  }
+
+  .memory_copy p {
+    max-width: calc(316 * var(--u) / 0.63);
+  }
+
+  .memory_dots {
+    grid-column: 1 / -1;
+  }
+
+  .memory_lab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(8 * var(--u));
+    margin-inline: calc(16 * var(--u));
+  }
+
+  .lab_grid_pink::after {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 50%;
+    background: var(--pink);
+    content: "";
+  }
+
+  .lab_emblem img {
+    width: calc(268 * var(--u));
+  }
+
+  .lab_folders img {
+    left: calc(15 * var(--u));
+    width: calc(318 * var(--u));
+  }
+
+  .lab_folders p {
+    left: calc(57 * var(--u));
+  }
+
+  .senses {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u));
+  }
+
+  .senses_cube {
+    min-height: calc(596 * var(--u));
+  }
+
+  .senses_cube .cube_view {
+    top: calc(8 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .senses_list {
+    display: none;
+  }
+
+  #emotions-title {
+    height: calc(55 * var(--u));
+  }
+
+  .emotion_gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(8 * var(--u));
+    padding: calc(16 * var(--u)) calc(8 * var(--u)) calc(32 * var(--u));
+  }
+
+  .letter_tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(8 * var(--u));
+  }
+
+  .gallery_art {
+    grid-template-columns: 212fr 212fr 326fr;
+    aspect-ratio: 752 / 713;
+  }
+
+  .gallery_record img {
+    top: calc(38 * var(--u));
+    left: calc(381 * var(--u));
+    width: calc(104 * var(--u));
+  }
+
+  .poster_footer {
+    min-height: calc(78 * var(--u));
+    font-size: calc(26 * var(--u));
+  }
+
+  .poster_footer span + span::before {
+    width: calc(30 * var(--u));
+  }
+}
+
+/* Мобильный макет Figma, 375 px. */
+@media (max-width: 599px) {
+  .poster {
+    --u: calc(100cqw / 375);
+  }
+
+  .first_screen {
+    height: calc(191 * var(--u));
+    background-position: calc(23.62 * var(--u)) calc(24.58 * var(--u));
+    background-size: calc(327.52 * var(--u)) calc(147.44 * var(--u));
+  }
+
+  .first_screen .red_rectangle {
+    inset: 22.47% auto auto 11.76%;
+    width: 10.93%;
+    height: 9.73%;
+  }
+
+  .first_screen .green_rectangle {
+    inset: 12.87% auto auto 39.07%;
+    width: 10.86%;
+    height: 19.21%;
+  }
+
+  .first_screen .blue_rectangle {
+    inset: 70.86% auto auto 66.33%;
+    width: 10.86%;
+    height: 9.48%;
+  }
+
+  .first_screen .navy_rectangle {
+    inset: 61.13% auto auto 11.7%;
+    width: 6.03%;
+    height: 9.73%;
+  }
+
+  .first_screen .yellow_rectangle {
+    inset: 61.13% auto auto 39.07%;
+    width: 5.4%;
+    height: 19.21%;
+  }
+
+  .first_screen .pink_rectangle {
+    inset: 61.13% auto auto 82.71%;
+    width: 10.93%;
+    height: 19.21%;
+  }
+
+  .first_screen .dark_pink_rectangle {
+    inset: 22.59% auto auto 88.17%;
+    width: 5.46%;
+    height: 19.21%;
+  }
+
+  .title_block {
+    top: 50.79%;
+  }
+
+  .momentum {
+    font-size: calc(28.58 * var(--u));
+  }
+
+  .poster_band {
+    height: calc(26 * var(--u));
+    font-size: calc(14.29 * var(--u));
+  }
+
+  .memory_cards {
+    --dot-size: calc(19 * var(--u));
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, calc(377.3 * var(--u))) calc(194 * var(--u));
+    grid-auto-rows: auto;
+    gap: calc(15.6 * var(--u));
+    padding: calc(10.3 * var(--u)) calc(17 * var(--u)) calc(7 * var(--u));
+  }
+
+  .memory_copy {
+    padding: calc(39 * var(--u)) calc(12 * var(--u));
+    font-size: calc(40.97 * var(--u));
+  }
+
+  .memory_copy p {
+    max-width: none;
+  }
+
+  .orbit {
+    --dot-size: calc(38.1 * var(--u));
+    width: calc(268.68 * var(--u));
+  }
+
+  .cube_strip {
+    --cube_slot: calc(40.26 * var(--u));
+
+    height: calc(26 * var(--u));
+    padding-inline-start: calc(16.7 * var(--u));
+  }
+
+  .memory_lab {
+    margin: calc(38 * var(--u)) calc(17 * var(--u)) 0;
+  }
+
+  .lab_grid {
+    min-height: calc(320 * var(--u));
+  }
+
+  .lab_grid_pink {
+    --x: 37.83%;
+    --y: 37.81%;
+    --w: 12.17%;
+    --h: 24.38%;
+  }
+
+  .lab_grid_navy {
+    --x: 37.83%;
+    --y: 75.31%;
+    --w: 24.34%;
+    --h: 24.06%;
+  }
+
+  .lab_cards {
+    display: none;
+  }
+
+  .senses {
+    padding: calc(20 * var(--u)) calc(13 * var(--u)) calc(7 * var(--u))
+      calc(21 * var(--u));
+  }
+
+  .senses_cube {
+    min-height: calc(309 * var(--u));
+  }
+
+  .senses_cube .cube_view {
+    top: calc(23 * var(--u));
+    width: calc(252 * var(--u));
+  }
+
+  #emotions-title {
+    height: calc(26 * var(--u));
+    text-indent: calc(-4 * var(--u));
+  }
+
+  .emotion_gallery {
+    gap: calc(24.25 * var(--u));
+    padding: calc(14.44 * var(--u)) calc(20 * var(--u)) calc(18.11 * var(--u))
+      calc(12 * var(--u));
+  }
+
+  .letter_tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(19.25 * var(--u)) calc(14.43 * var(--u));
+    padding-inline: calc(22.27 * var(--u)) calc(11.43 * var(--u));
+  }
+
+  .gallery_art {
+    grid-template-columns: 93.044fr 93.044fr 140.354fr;
+    gap: calc(1.58 * var(--u));
+    width: calc(329.6 * var(--u));
+    margin-inline: calc(10.33 * var(--u)) auto;
+    aspect-ratio: 329.6 / 315.4;
+  }
+
+  .gallery_record img {
+    top: calc(16 * var(--u));
+    left: calc(166.56 * var(--u));
+    width: calc(46 * var(--u));
+  }
+
+  .poster_footer,
+  .poster_footer span {
+    gap: calc(4 * var(--u));
+  }
+
+  .poster_footer {
+    min-height: calc(26 * var(--u));
+    font-size: calc(12.2 * var(--u));
+  }
+
+  .poster_footer span + span::before {
+    width: calc(14.3 * var(--u));
+  }
+}

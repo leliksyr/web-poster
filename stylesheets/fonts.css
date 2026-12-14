@@ -1,6 +1,6 @@
 @font-face {
   font-family: "AKOutsider";
-  src: url("../fonts/AKOutsiderUnicaseTrial-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
+  src: url("../fonts/AKOutsider%20Variable.woff") format("woff");
+  font-display: swap;
+  font-weight: 900;
 }

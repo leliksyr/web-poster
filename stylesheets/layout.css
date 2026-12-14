@@ -1,12 +1,3 @@
-/* Подключение шрифта */
-
-@font-face {
-  font-family: "AKOutsider";
-  src: url("../fonts/AKOutsiderUnicaseTrial-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-}
-
 /* Общие настройки */
 
 * {
@@ -16,6 +7,7 @@
 }
 
 body {
+  container-type: inline-size;
   background-color: white;
   font-family: "AKOutsider", sans-serif;
 }
@@ -25,13 +17,13 @@ body {
 .first_screen {
   position: relative;
   width: 100%;
-  height: 48.75vw;
+  height: calc(702 * var(--u));
   overflow: hidden;
 
   background-image: url("../images/net1.png");
   background-size: 95.49% 88.18%;
   background-repeat: no-repeat;
-  background-position: 2.22vw 2.5vw;
+  background-position: calc(32 * var(--u)) calc(36 * var(--u));
 }
 
 /* Красный прямоугольник */
@@ -138,9 +130,511 @@ body {
 
 .momentum {
   font-family: "AKOutsider", sans-serif;
-  font-weight: 600;
-  font-size: 8.33vw;
+  font-weight: 900;
+  font-size: calc(120 * var(--u));
   line-height: 1;
   text-align: center;
   white-space: nowrap;
+  transform: scaleX(0.87);
+}
+
+.poster {
+  --u: calc(100cqw / 1440);
+  --line: max(1px, calc(2 * var(--u)));
+  --green: #82f678;
+  --navy: #0e0e6e;
+  --yellow: #ffba1a;
+  --blue: #46c9ea;
+  --red: #ec2727;
+  --pink: #fdb9dd;
+  --magenta: #df0091;
+  --orange: #ffb049;
+
+  overflow: clip;
+}
+
+.poster_band {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  height: calc(110 * var(--u));
+  border-block: var(--line) solid;
+  overflow: hidden;
+  font-size: calc(60 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  -webkit-text-stroke: 0.037em white;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.memory_cards {
+  --dot-size: calc(40 * var(--u));
+
+  display: grid;
+  grid-template-columns: 356fr 358fr 714fr;
+  grid-auto-rows: calc(396 * var(--u));
+  gap: calc(4 * var(--u));
+  padding: calc(8 * var(--u)) calc(2 * var(--u));
+}
+
+.memory_card {
+  position: relative;
+  min-width: 0;
+  border: var(--line) solid;
+}
+
+.memory_copy {
+  padding: 0.5vw 0.5rem;
+  background: var(--pink);
+  font-size: calc(40 * var(--u));
+  line-height: 1.1;
+}
+
+.memory_copy p {
+  width: 158.7%;
+  transform: scaleX(0.63);
+  transform-origin: left center;
+  -webkit-text-stroke: 0.037em var(--pink);
+}
+
+.memory_orbit {
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(282 * var(--u));
+  aspect-ratio: 1;
+  border: 1px dashed;
+  border-radius: 50%;
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  width: 67.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.orbit::after {
+  content: "";
+  position: relative;
+  width: 28.7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0a5603;
+}
+
+.orbit span,
+.memory_dots span {
+  position: absolute;
+  width: var(--dot-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dot-color, var(--navy));
+}
+
+.orbit span {
+  right: 15%;
+  bottom: 3%;
+}
+
+.memory_dots span {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+}
+
+.cube_strip {
+  --cube_slot: calc(169 * var(--u));
+  --cube_height: calc(var(--cube_slot) * 92 / 170);
+  --frame_cycle: 1.8s;
+
+  display: grid;
+  align-items: center;
+  height: calc(110 * var(--u));
+  border-block: var(--line) solid;
+  overflow: hidden;
+}
+
+.cube_strip_track,
+.cube_strip_set {
+  display: flex;
+  width: max-content;
+}
+
+.cube_strip_set span {
+  flex: 0 0 var(--cube_slot);
+  height: var(--cube_height);
+  background-image: url("../images/кубики.png");
+  background-position: calc(-1 * var(--frame) * var(--cube_slot)) center;
+  background-size: calc(var(--cube_slot) * 1444 / 170) 100%;
+  background-repeat: no-repeat;
+}
+
+/* Сетка, карточки и подписи раздела «Память состоит из эмоций». */
+.memory_lab {
+  display: grid;
+  grid-template-columns: 716fr 710fr;
+  gap: calc(8 * var(--u));
+  margin: calc(8 * var(--u)) calc(2 * var(--u)) 0;
+}
+
+.lab_grid {
+  background-image:
+    linear-gradient(to right, black var(--line), transparent var(--line)),
+    linear-gradient(to bottom, black var(--line), transparent var(--line));
+  background-size: 12.5% 12.5%;
+  position: relative;
+  min-height: calc(692 * var(--u));
+  box-shadow: inset 0 0 0 var(--line) black;
+}
+
+.lab_grid > * {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+}
+
+.lab_grid_yellow {
+  --x: 75.14%;
+  --y: 0.29%;
+  --w: 12.29%;
+  --h: 24.57%;
+}
+
+.lab_grid_red {
+  --x: 12.57%;
+  --y: 75.14%;
+  --w: 12.29%;
+  --h: 12.28%;
+}
+
+.lab_grid_green {
+  --x: 87.57%;
+  --y: 62.57%;
+  --w: 12.15%;
+  --h: 12.28%;
+}
+
+.lab_grid_blue {
+  --x: 0.28%;
+  --y: 12.57%;
+  --w: 12.15%;
+  --h: 37.28%;
+}
+
+.lab_grid_pink {
+  --x: 37.71%;
+  --y: 37.72%;
+  --w: 12.29%;
+  --h: 24.57%;
+}
+
+.lab_grid_pink img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lab_grid_navy {
+  --x: 37.71%;
+  --y: 75.14%;
+  --w: 24.72%;
+  --h: 24.57%;
+}
+
+.lab_cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, calc(342 * var(--u))));
+  gap: calc(8 * var(--u));
+}
+
+.lab_emblem,
+.lab_folders,
+.lab_caption,
+.gallery_art > div {
+  border: var(--line) solid;
+}
+
+.lab_emblem {
+  display: grid;
+  place-items: center;
+  background: var(--pink);
+}
+
+.lab_emblem img {
+  display: block;
+  width: calc(263 * var(--u));
+  height: auto;
+}
+
+.lab_folders {
+  position: relative;
+  background: black;
+}
+
+.lab_folders img {
+  position: absolute;
+  left: calc(12 * var(--u));
+  width: calc(312 * var(--u));
+  height: auto;
+}
+
+.folder_orange {
+  top: calc(31 * var(--u));
+}
+
+.folder_green {
+  top: calc(112 * var(--u));
+}
+
+.lab_folders p {
+  position: absolute;
+  top: calc(177 * var(--u));
+  left: calc(55 * var(--u));
+  width: calc(258 * var(--u));
+  transform: scaleX(0.7);
+  transform-origin: left top;
+  -webkit-text-stroke: 0.035em var(--green);
+  font-size: calc(32 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lab_caption {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: calc(8 * var(--u));
+  padding: calc(5 * var(--u));
+  background: white;
+  font-size: calc(48 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lab_caption > span {
+  display: grid;
+  align-items: center;
+  padding-inline: calc(20 * var(--u));
+}
+
+.lab_caption_word {
+  width: max-content;
+  transform: scaleX(0.72);
+  transform-origin: left center;
+}
+
+.lab_caption > span:first-child {
+  background: linear-gradient(
+    90deg,
+    var(--blue) 43.4%,
+    white 43.4% 44%,
+    var(--green) 44%
+  );
+  border-bottom: calc(19 * var(--u)) solid black;
+}
+
+.lab_caption > span:nth-child(2) {
+  justify-items: end;
+  background: linear-gradient(
+    90deg,
+    var(--navy) 52%,
+    white 52% 52.6%,
+    var(--orange) 52.6%
+  );
+  border-bottom: calc(19 * var(--u)) solid black;
+}
+
+.lab_caption > span:nth-child(2) .lab_caption_word {
+  transform-origin: right center;
+}
+
+.lab_caption > span:last-child {
+  color: white;
+  background: linear-gradient(
+    90deg,
+    var(--magenta) 58.2%,
+    white 58.2% 58.8%,
+    var(--pink) 58.8%
+  );
+}
+
+.senses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: calc(16 * var(--u)) calc(4 * var(--u)) calc(7 * var(--u));
+}
+
+.senses_cube {
+  position: relative;
+  min-height: calc(616 * var(--u));
+}
+
+.senses_cube .cube_view {
+  position: absolute;
+  top: calc(24 * var(--u));
+  left: calc(66 * var(--u));
+  width: calc(529 * var(--u));
+  height: auto;
+}
+
+.senses_list {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: calc(4 * var(--u));
+  color: white;
+  font-size: calc(32 * var(--u));
+  text-transform: uppercase;
+}
+
+.senses_list li {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  background: black;
+}
+
+#emotions-title {
+  height: calc(138 * var(--u));
+}
+
+.emotion_gallery {
+  display: grid;
+  grid-template-columns: 514fr 836fr;
+  align-items: start;
+  gap: calc(41 * var(--u));
+  padding: 0 calc(20 * var(--u)) calc(26 * var(--u)) calc(29 * var(--u));
+}
+
+.letter_tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(32 * var(--u)) calc(24 * var(--u));
+}
+
+.letter_tiles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.gallery_art {
+  display: grid;
+  grid-template-columns: 236fr 236fr 356fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+  aspect-ratio: 836 / 800;
+}
+
+.gallery_notes,
+.gallery_eyes {
+  position: relative;
+}
+
+.gallery_notes img,
+.gallery_eyes img {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--width);
+  height: auto;
+}
+
+.music_notes_top {
+  --x: 58.4%;
+  --y: 11.7%;
+  --width: 20.25%;
+}
+
+.music_note_left {
+  --x: 33.2%;
+  --y: 25.75%;
+  --width: 12.07%;
+}
+
+.music_note_right {
+  --x: 17.46%;
+  --y: 46.05%;
+  --width: 12.07%;
+}
+
+.music_clef {
+  --x: 66.24%;
+  --y: 44.3%;
+  --width: 30.17%;
+}
+
+.music_notes_bottom {
+  --x: 8.84%;
+  --y: 81.35%;
+  --width: 20.25%;
+}
+
+.gallery_eyes img {
+  --x: 2.56%;
+  --y: 5.08%;
+  --width: 94.89%;
+}
+
+.gallery_rings {
+  background: black;
+}
+
+.gallery_record {
+  position: relative;
+  grid-column: span 2;
+}
+
+.gallery_record img {
+  position: absolute;
+  top: calc(41 * var(--u));
+  left: calc(423 * var(--u));
+  width: calc(116 * var(--u));
+  height: auto;
+}
+
+.poster_footer {
+  display: flex;
+  align-items: center;
+  min-height: calc(118 * var(--u));
+  width: 100%;
+  gap: calc(14 * var(--u));
+  background: black;
+  color: white;
+  overflow: hidden;
+  font-size: calc(51 * var(--u));
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.poster_footer span {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.poster_footer span + span::before {
+  content: "";
+  flex: 0 0 auto;
+  width: calc(60 * var(--u));
+  aspect-ratio: 1;
+  background: var(--separator, var(--pink));
+}
+
+.poster_footer span:last-child {
+  --separator: var(--green);
 }
