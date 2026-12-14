@@ -631,9 +631,13 @@ body {
   height: auto;
 }
 .record_disc {
-  height: 10rem;
-  width: 10rem;
-  background-image: url(../images/poster/disk.png);
+  position: absolute;
+  top: 5%;
+  left: 6%;
+  width: auto;
+  height: 90%;
+  aspect-ratio: 1;
+  background: url("../images/poster/disk.png") center / contain no-repeat;
 }
 
 .poster_footer {

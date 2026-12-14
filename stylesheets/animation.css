@@ -441,6 +441,9 @@
   .folder_orange {
     animation: folder 2.1s ease-in-out infinite alternate;
   }
+  .folder_orange:hover {
+    animation-play-state: paused;
+  }
   .gallery_notes img {
     animation: drift 1.7s ease-in-out infinite alternate;
   }
@@ -557,4 +560,10 @@
   polygon:nth-child(5) {
   opacity: 1;
   fill: var(--yellow);
+}
+.record_disc {
+  animation: spin 8s linear infinite;
+}
+.record_disc:hover {
+  animation-play-state: paused;
 }
