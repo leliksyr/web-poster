@@ -567,7 +567,7 @@
 .record_disc:hover {
   animation-play-state: paused;
 }
-.m_1:hover {
+.letter_tiles .m-1:hover {
   transform: url(../images/poster/green_rectangle_M.png);
 }
 @keyframes gallery_ring_breathe {
