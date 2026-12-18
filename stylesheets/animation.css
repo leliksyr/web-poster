@@ -108,6 +108,7 @@
 #emotions-title .moving_line {
   --offset: -50%;
   --duration: 26s;
+  animation-direction: reverse;
 }
 .poster_band .moving_line > span {
   flex: none;
@@ -641,6 +642,56 @@
 }
 
 .letter_tiles .m-2:hover::after {
+  opacity: 1;
+}
+.letter_tiles .e {
+  position: relative;
+}
+
+.letter_tiles .e::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/blue_rectangle_e.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.letter_tiles .e:hover::after {
+  opacity: 1;
+}
+.letter_tiles .n {
+  position: relative;
+}
+
+.letter_tiles .n::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/red_rectangle_n.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.letter_tiles .n:hover::after {
+  opacity: 1;
+}
+.letter_tiles .t {
+  position: relative;
+}
+
+.letter_tiles .t::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/pink_rectangle_t.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.letter_tiles .t:hover::after {
   opacity: 1;
 }
 @keyframes gallery_ring_breathe {
