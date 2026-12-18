@@ -143,13 +143,10 @@
   transition: opacity 1s;
 }
 @keyframes cube_face_flash {
-  0%,
-  20%,
-  100% {
+  0%, 20%, 100% {
     opacity: 0;
   }
-  4%,
-  16% {
+  4%, 16% {
     opacity: 1;
   }
 }
@@ -215,16 +212,20 @@
 
 .memory_copy {
   border-color: black;
-  transition:
-    background-color 0.5s,
-    color 0.5s;
 }
-.memory_copy:hover {
-  background: black;
-  color: var(--pink);
-}
-.memory_copy:hover p {
-  -webkit-text-stroke-color: black;
+@media (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  .memory_copy {
+    transition:
+      background-color 0.5s,
+      color 0.5s;
+  }
+  .memory_copy:hover {
+    background: black;
+    color: var(--pink);
+  }
+  .memory_copy:hover p {
+    -webkit-text-stroke-color: black;
+  }
 }
 .memory_dots,
 .lab_grid {
@@ -368,12 +369,10 @@
 }
 @keyframes rain {
   from {
-    top: 0;
-    transform: translateY(-100%);
+    translate: 0 -100%;
   }
   to {
-    top: 100%;
-    transform: translateY(0);
+    translate: 0 calc(var(--dot-card-height) - 2 * var(--line));
   }
 }
 .lab_grid > * {
@@ -414,11 +413,11 @@
 @keyframes stack {
   0%,
   8% {
-    top: var(--start);
+    translate: 0 calc(var(--start) * var(--lab-grid-height));
   }
   75%,
   100% {
-    top: var(--end);
+    translate: 0 calc(var(--end) * var(--lab-grid-height));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -460,6 +459,7 @@
     animation-delay: -1.8s;
   }
   .memory_dots span {
+    top: 0;
     animation: rain calc(5s + var(--x) * 0.026s) linear infinite;
     animation-delay: calc(var(--y) * -0.05s - var(--x) * 0.017s);
   }
@@ -469,42 +469,43 @@
     z-index: 1;
   }
   .lab_grid > * {
+    top: 0;
     animation: stack 9s steps(var(--steps), end) infinite;
     animation-delay: var(--delay);
   }
   .lab_grid_blue {
-    --start: -37.5%;
-    --end: 62.5%;
+    --start: -0.375;
+    --end: 0.625;
     --steps: 8;
     --delay: -3s;
   }
   .lab_grid_red {
-    --start: -12.5%;
-    --end: 87.5%;
+    --start: -0.125;
+    --end: 0.875;
     --steps: 8;
     --delay: -1s;
   }
   .lab_grid_navy {
-    --start: -25%;
-    --end: 75%;
+    --start: -0.25;
+    --end: 0.75;
     --steps: 8;
     --delay: -3.2s;
   }
   .lab_grid_pink {
-    --start: -25%;
-    --end: 62.5%;
+    --start: -0.25;
+    --end: 0.625;
     --steps: 7;
     --delay: -2.6s;
   }
   .lab_grid_green {
-    --start: -12.5%;
-    --end: 87.5%;
+    --start: -0.125;
+    --end: 0.875;
     --steps: 8;
     --delay: -4s;
   }
   .lab_grid_yellow {
-    --start: -25%;
-    --end: 75%;
+    --start: -0.25;
+    --end: 0.75;
     --steps: 8;
     --delay: -1.6s;
   }

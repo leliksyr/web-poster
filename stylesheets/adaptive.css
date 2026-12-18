@@ -66,8 +66,8 @@
   }
 
   .memory_cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(8 * var(--u)) calc(4 * var(--u));
+    grid-template-columns: minmax(0, 372fr) minmax(0, 364fr);
+    row-gap: calc(8 * var(--u));
     padding: calc(4 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u));
   }
 
@@ -77,6 +77,7 @@
 
   .memory_dots {
     grid-column: 1 / -1;
+    border-left: var(--line) solid;
   }
 
   .memory_lab {
@@ -280,10 +281,11 @@
   }
 
   .memory_cards {
+    --dot-card-height: calc(194 * var(--u));
     --dot-size: calc(19 * var(--u));
 
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, calc(377.3 * var(--u))) calc(194 * var(--u));
+    grid-template-rows: repeat(2, calc(377.3 * var(--u))) var(--dot-card-height);
     grid-auto-rows: auto;
     gap: calc(8 * var(--u));
     padding: calc(7 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u));
@@ -296,6 +298,10 @@
 
   .memory_copy p {
     max-width: none;
+  }
+
+  .memory_orbit {
+    border-left: var(--line) solid;
   }
 
   .orbit {
@@ -314,7 +320,7 @@
   }
 
   .lab_grid {
-    min-height: calc(330 * var(--u));
+    --lab-grid-height: calc(330 * var(--u));
   }
 
   .lab_cards {
@@ -374,7 +380,6 @@
 
   .gallery_art {
     grid-template-columns: 93.044fr 93.044fr 140.354fr;
-    gap: calc(1.58 * var(--u));
     aspect-ratio: 351 / 332;
   }
 
