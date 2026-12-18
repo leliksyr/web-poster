@@ -142,6 +142,23 @@
   opacity: 0;
   transition: opacity 1s;
 }
+@keyframes cube_face_flash {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  16% {
+    opacity: 1;
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .cube_face {
+    animation: cube_face_flash 10s ease-in-out infinite;
+    animation-delay: calc(var(--face-index, 0) * 2s);
+  }
+}
 @keyframes cube_frames {
   from {
     background-position-x: 0;
@@ -161,10 +178,12 @@
   place-items: stretch;
 }
 .senses_list button {
+  --button-background: black;
+
   font: inherit;
   text-transform: inherit;
   color: white;
-  background: black;
+  background: var(--button-background);
   border: none;
   padding: 0;
   cursor: pointer;
@@ -173,8 +192,14 @@
     color 0.15s;
 }
 .senses_list button:is(:hover, :focus-visible, :active) {
-  background: var(--face);
+  --button-background: var(--face);
+
   color: var(--ink, black);
+}
+.senses_list button > span {
+  display: inline-block;
+  scale: 0.65 1;
+  -webkit-text-stroke: 0.05em var(--button-background);
 }
 @media (prefers-reduced-motion: reduce) {
   .first_screen > div,
@@ -263,7 +288,9 @@
 }
 
 .eye_sheet > i:nth-of-type(5) {
-  --iris: var(--blue);
+  --iris: #00c900;
+
+  color: var(--iris);
 }
 
 .eye_sheet > i:nth-of-type(6),
@@ -285,12 +312,12 @@
 }
 @media (min-width: 1025px) {
   #emotions-title {
-    margin-bottom: calc(10 * var(--u));
+    margin-bottom: calc(20 * var(--u));
   }
 }
 .gallery_record img {
   transform-origin: 35.34% 12.65%;
-  rotate: 55deg;
+  rotate: 0deg;
 }
 @keyframes tonearm {
   0%,
@@ -311,49 +338,9 @@
   initial-value: 44%;
   inherits: false;
 }
-.lab_caption > span:first-child {
-  --a: var(--blue);
-  --b: var(--green);
-}
-.lab_caption > span:nth-child(2) {
-  --a: var(--navy);
-  --b: var(--orange);
-}
-.lab_caption > span:last-child {
-  --a: var(--magenta);
-  --b: var(--pink);
-}
-.poster .lab_caption > span {
-  display: flex;
-  padding-inline: calc(20 * var(--u)) 0;
-  background: var(--a);
-}
-.poster .lab_caption > span:nth-child(2) {
-  flex-direction: row-reverse;
-  padding-inline: 0 calc(20 * var(--u));
-  background: var(--b);
-}
-.lab_caption_word {
-  flex: none;
-  white-space: nowrap;
-}
-.lab_caption > span::after {
-  content: "";
-  align-self: stretch;
-  flex: 1;
-  background: linear-gradient(
-    90deg,
-    var(--a) var(--split),
-    white var(--split) calc(var(--split) + 4 * var(--u)),
-    var(--b) 0
-  );
-}
 @keyframes slider {
-  from {
-    --split: 9%;
-  }
   to {
-    --split: 72%;
+    --split: calc(var(--rest-split) + var(--slide-offset));
   }
 }
 @keyframes spin {
@@ -388,27 +375,6 @@
     top: 100%;
     transform: translateY(0);
   }
-}
-.lab_grid {
-  background: none;
-}
-.lab_grid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      to right,
-      black 0 var(--line),
-      transparent var(--line) 12.5%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      black 0 var(--line),
-      transparent var(--line) 12.5%
-    );
-  box-shadow: inset 0 0 0 var(--line) black;
 }
 .lab_grid > * {
   left: calc(var(--column) * 12.5%);
@@ -484,13 +450,13 @@
   .gallery_notes .music_notes_bottom {
     animation-delay: -2.3s;
   }
-  .lab_caption > span::after {
+  .lab_caption > span {
     animation: slider 3.7s ease-in-out infinite alternate;
   }
-  .lab_caption > span:nth-child(2)::after {
+  .lab_caption > span:nth-child(2) {
     animation-direction: alternate-reverse;
   }
-  .lab_caption > span:last-child::after {
+  .lab_caption > span:last-child {
     animation-delay: -1.8s;
   }
   .memory_dots span {
