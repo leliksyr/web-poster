@@ -251,6 +251,96 @@ body {
   top: calc(var(--y) * 1%);
 }
 
+.memory_dots > span:nth-child(1) {
+  --x: 4;
+  --y: 6;
+  --dot-color: var(--navy);
+}
+
+.memory_dots > span:nth-child(2) {
+  --x: 16;
+  --y: 6;
+  --dot-color: var(--red);
+}
+
+.memory_dots > span:nth-child(3) {
+  --x: 31;
+  --y: 22;
+  --dot-color: var(--magenta);
+}
+
+.memory_dots > span:nth-child(4) {
+  --x: 37;
+  --y: 30;
+  --dot-color: var(--red);
+}
+
+.memory_dots > span:nth-child(5) {
+  --x: 28;
+  --y: 49;
+  --dot-color: var(--orange);
+}
+
+.memory_dots > span:nth-child(6) {
+  --x: 39;
+  --y: 49;
+  --dot-color: var(--pink);
+}
+
+.memory_dots > span:nth-child(7) {
+  --x: 62;
+  --y: 28;
+  --dot-color: var(--pink);
+}
+
+.memory_dots > span:nth-child(8) {
+  --x: 73;
+  --y: 28;
+  --dot-color: var(--orange);
+}
+
+.memory_dots > span:nth-child(9) {
+  --x: 86;
+  --y: 71;
+  --dot-color: var(--red);
+}
+
+.memory_dots > span:nth-child(10) {
+  --x: 93;
+  --y: 75;
+  --dot-color: var(--green);
+}
+
+.memory_dots > span:nth-child(11) {
+  --x: 6;
+  --y: 75;
+  --dot-color: var(--green);
+}
+
+.memory_dots > span:nth-child(12) {
+  --x: 1;
+  --y: 89;
+  --dot-color: var(--pink);
+}
+
+.memory_dots > span:nth-child(13) {
+  --x: 11;
+  --y: 89;
+  --dot-color: var(--orange);
+}
+
+.memory_dots > span:nth-child(14) {
+  --x: 43;
+  --y: 89;
+  --dot-color: var(--navy);
+}
+
+.memory_dots > span:nth-child(15) {
+  --x: 55;
+  --y: 89;
+  --dot-color: var(--magenta);
+}
+
 .cube_strip {
   --cube_slot: calc(169 * var(--u));
   --cube_height: calc(var(--cube_slot) * 92 / 170);
@@ -276,6 +366,42 @@ body {
   background-position: calc(-1 * var(--frame) * var(--cube_slot)) center;
   background-size: calc(var(--cube_slot) * 1444 / 170) 100%;
   background-repeat: no-repeat;
+}
+
+.cube_strip_set > span:nth-child(1) {
+  --frame: 0;
+}
+
+.cube_strip_set > span:nth-child(2) {
+  --frame: 1;
+}
+
+.cube_strip_set > span:nth-child(3) {
+  --frame: 2;
+}
+
+.cube_strip_set > span:nth-child(4) {
+  --frame: 3;
+}
+
+.cube_strip_set > span:nth-child(5) {
+  --frame: 4;
+}
+
+.cube_strip_set > span:nth-child(6) {
+  --frame: 5;
+}
+
+.cube_strip_set > span:nth-child(7) {
+  --frame: 6;
+}
+
+.cube_strip_set > span:nth-child(8) {
+  --frame: 7;
+}
+
+.cube_strip_set > span:nth-child(9) {
+  --frame: 8;
 }
 
 /* Сетка, карточки и подписи раздела «Память состоит из эмоций». */
@@ -309,6 +435,7 @@ body {
   --y: 0.29%;
   --w: 12.29%;
   --h: 24.57%;
+  aspect-ratio: auto 88 / 170;
 }
 
 .lab_grid_red {
@@ -316,6 +443,7 @@ body {
   --y: 75.14%;
   --w: 12.29%;
   --h: 12.28%;
+  aspect-ratio: auto 88 / 85;
 }
 
 .lab_grid_green {
@@ -323,6 +451,7 @@ body {
   --y: 62.57%;
   --w: 12.15%;
   --h: 12.28%;
+  aspect-ratio: auto 87 / 85;
 }
 
 .lab_grid_blue {
@@ -330,6 +459,7 @@ body {
   --y: 12.57%;
   --w: 12.15%;
   --h: 37.28%;
+  aspect-ratio: auto 87 / 258;
 }
 
 .lab_grid_pink {
@@ -343,6 +473,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: auto 88 / 170;
 }
 
 .lab_grid_navy {
@@ -350,6 +481,7 @@ body {
   --y: 75.14%;
   --w: 24.72%;
   --h: 24.57%;
+  aspect-ratio: auto 177 / 170;
 }
 
 .lab_cards {
@@ -376,6 +508,7 @@ body {
   display: block;
   width: calc(263 * var(--u));
   height: auto;
+  aspect-ratio: auto 263 / 276;
 }
 
 .lab_folders {
@@ -388,6 +521,7 @@ body {
   left: calc(12 * var(--u));
   width: calc(312 * var(--u));
   height: auto;
+  aspect-ratio: auto 312 / 210;
 }
 
 .folder_orange {
@@ -487,6 +621,82 @@ body {
   height: auto;
 }
 
+.cube_view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 529 / 569;
+}
+
+.cube_face {
+  --outline-offset: calc(0.85 * var(--u));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter:
+    drop-shadow(var(--outline-offset) 0 0 black)
+    drop-shadow(calc(-1 * var(--outline-offset)) 0 0 black)
+    drop-shadow(0 var(--outline-offset) 0 black)
+    drop-shadow(0 calc(-1 * var(--outline-offset)) 0 black);
+}
+
+.cube_face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--face);
+  clip-path: var(--face-shape);
+}
+
+.cube_face:nth-of-type(1) {
+  --face: var(--pink);
+  --face-shape: polygon(
+    0.3781% 20.2109%,
+    41.3989% 30.58%,
+    41.3989% 53.6028%,
+    0.3781% 80.6678%
+  );
+}
+
+.cube_face:nth-of-type(2) {
+  --face: var(--green);
+  --face-shape: polygon(
+    41.3989% 0.1757%,
+    99.6219% 13.5325%,
+    64.8393% 36.3796%,
+    41.3989% 30.58%
+  );
+}
+
+.cube_face:nth-of-type(3) {
+  --face: var(--blue);
+  --face-shape: polygon(
+    0.3781% 80.6678%,
+    41.3989% 53.6028%,
+    64.8393% 59.5782%,
+    64.8393% 99.6485%
+  );
+}
+
+.cube_face:nth-of-type(4) {
+  --face: var(--navy);
+  --face-shape: polygon(
+    64.8393% 36.3796%,
+    99.6219% 13.5325%,
+    99.6219% 68.0141%,
+    64.8393% 59.5782%
+  );
+}
+
+.cube_face:nth-of-type(5) {
+  --face: var(--yellow);
+  --face-shape: polygon(
+    0.3781% 20.2109%,
+    41.3989% 0.1757%,
+    41.3989% 30.58%
+  );
+}
+
 .senses_list {
   display: grid;
   grid-template-rows: repeat(5, 1fr);
@@ -582,36 +792,42 @@ body {
   --x: 58.4%;
   --y: 11.7%;
   --width: 20.25%;
+  aspect-ratio: auto 47 / 45;
 }
 
 .music_note_left {
   --x: 33.2%;
   --y: 25.75%;
   --width: 12.07%;
+  aspect-ratio: auto 28 / 51;
 }
 
 .music_note_right {
   --x: 17.46%;
   --y: 46.05%;
   --width: 12.07%;
+  aspect-ratio: auto 28 / 51;
 }
 
 .music_clef {
   --x: 66.24%;
   --y: 44.3%;
   --width: 30.17%;
+  aspect-ratio: auto 70 / 129;
 }
 
 .music_notes_bottom {
   --x: 8.84%;
   --y: 81.35%;
   --width: 20.25%;
+  aspect-ratio: auto 47 / 45;
 }
 
 .gallery_eyes img {
   --x: 2.56%;
   --y: 5.08%;
   --width: 94.89%;
+  aspect-ratio: auto 301 / 321;
 }
 
 .gallery_rings {
@@ -629,6 +845,7 @@ body {
   left: calc(423 * var(--u));
   width: calc(116 * var(--u));
   height: auto;
+  aspect-ratio: auto 116 / 324;
 }
 .record_disc {
   position: absolute;

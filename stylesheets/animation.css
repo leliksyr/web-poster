@@ -105,7 +105,11 @@
   --offset: -20%;
   --duration: 10s;
 }
-#memories-title .moving_line > span {
+#emotions-title .moving_line {
+  --offset: -50%;
+  --duration: 26s;
+}
+.poster_band .moving_line > span {
   flex: none;
   padding-right: 0.4rem;
 }
@@ -129,26 +133,12 @@
     animation: travel_right var(--duration) linear infinite;
   }
 }
-.cube_strip_track:hover {
+.cube_strip_track:hover,
+.poster_footer:hover .moving_line {
   animation-play-state: paused;
 }
-.cube_view img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.cube_view svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.cube_view polygon {
+.cube_face {
   opacity: 0;
-  stroke: black;
-  stroke-width: 2.4;
-  stroke-linejoin: round;
   transition: opacity 1s;
 }
 @keyframes cube_frames {
@@ -250,6 +240,40 @@
   border-radius: 50%;
   background: currentColor;
 }
+
+.eye_sheet > i:nth-of-type(1),
+.eye_sheet > i:nth-of-type(8) {
+  --iris: var(--green);
+}
+
+.eye_sheet > i:nth-of-type(2),
+.eye_sheet > i:nth-of-type(9) {
+  --iris: var(--pink);
+}
+
+.eye_sheet > i:nth-of-type(3),
+.eye_sheet > i:nth-of-type(10) {
+  --iris: var(--navy);
+}
+
+.eye_sheet > i:nth-of-type(4),
+.eye_sheet > i:nth-of-type(12) {
+  --iris: var(--orange);
+}
+
+.eye_sheet > i:nth-of-type(5) {
+  --iris: var(--blue);
+}
+
+.eye_sheet > i:nth-of-type(6),
+.eye_sheet > i:nth-of-type(11) {
+  --iris: var(--red);
+}
+
+.eye_sheet > i:nth-of-type(7) {
+  --iris: var(--magenta);
+}
+
 .eye_sheet i:hover {
   color: var(--iris);
   transition: color 0.2s ease-in-out 0.2s;
@@ -522,47 +546,45 @@
 .senses_list li:nth-child(1) {
   --face: var(--pink);
 }
-.senses:has(li:nth-child(1) button:is(:hover, :focus-visible, :active))
-  polygon:nth-child(1) {
-  opacity: 1;
-  fill: var(--pink);
-}
 
 .senses_list li:nth-child(2) {
   --face: var(--green);
 }
-.senses:has(li:nth-child(2) button:is(:hover, :focus-visible, :active))
-  polygon:nth-child(2) {
-  opacity: 1;
-  fill: var(--green);
-}
 
 .senses_list li:nth-child(3) {
   --face: var(--blue);
-}
-.senses:has(li:nth-child(3) button:is(:hover, :focus-visible, :active))
-  polygon:nth-child(3) {
-  opacity: 1;
-  fill: var(--blue);
 }
 
 .senses_list li:nth-child(4) {
   --face: var(--navy);
   --ink: white;
 }
-.senses:has(li:nth-child(4) button:is(:hover, :focus-visible, :active))
-  polygon:nth-child(4) {
-  opacity: 1;
-  fill: var(--navy);
-}
 
 .senses_list li:nth-child(5) {
   --face: var(--yellow);
 }
-.senses:has(li:nth-child(5) button:is(:hover, :focus-visible, :active))
-  polygon:nth-child(5) {
+
+.senses:has(
+    .senses_list li:nth-child(1) button:is(:hover, :focus-visible, :active)
+  )
+  .cube_face:nth-of-type(1),
+.senses:has(
+    .senses_list li:nth-child(2) button:is(:hover, :focus-visible, :active)
+  )
+  .cube_face:nth-of-type(2),
+.senses:has(
+    .senses_list li:nth-child(3) button:is(:hover, :focus-visible, :active)
+  )
+  .cube_face:nth-of-type(3),
+.senses:has(
+    .senses_list li:nth-child(4) button:is(:hover, :focus-visible, :active)
+  )
+  .cube_face:nth-of-type(4),
+.senses:has(
+    .senses_list li:nth-child(5) button:is(:hover, :focus-visible, :active)
+  )
+  .cube_face:nth-of-type(5) {
   opacity: 1;
-  fill: var(--yellow);
 }
 .record_disc {
   animation: spin 8s linear infinite;
@@ -602,6 +624,23 @@
 }
 
 .letter_tiles .o:hover::after {
+  opacity: 1;
+}
+.letter_tiles .m-2 {
+  position: relative;
+}
+
+.letter_tiles .m-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/poster/yellow_rectangle_M.png") center / contain
+    no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.letter_tiles .m-2:hover::after {
   opacity: 1;
 }
 @keyframes gallery_ring_breathe {
