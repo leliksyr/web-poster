@@ -890,7 +890,9 @@ body {
   width: calc(116 * var(--u));
   height: auto;
   aspect-ratio: auto 116 / 324;
+  pointer-events: none;
 }
+
 .record_disc {
   position: absolute;
   top: 11%;
@@ -898,6 +900,14 @@ body {
   width: auto;
   height: 78%;
   aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.record_disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background: url("../images/poster/disk.png") center / contain no-repeat;
 }
 

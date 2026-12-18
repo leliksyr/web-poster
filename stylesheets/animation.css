@@ -93,6 +93,8 @@
 .cube_strip_track {
   --offset: -50%;
   --duration: 14s;
+
+  animation: travel_right var(--duration) linear infinite;
 }
 .moving_line,
 .credits {
@@ -145,12 +147,12 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .moving_line,
-  .cube_strip_track {
+  .moving_line {
     animation: travel_right var(--duration) linear infinite;
   }
 }
-.cube_strip_track:hover,
+.cube_strip:hover .cube_strip_track,
+.cube_strip:hover .cube_strip_set span,
 .poster_footer:hover .moving_line {
   animation-play-state: paused;
 }
@@ -181,11 +183,9 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cube_strip_set span {
-    animation: cube_frames var(--frame_cycle) steps(9, jump-none) infinite;
-    animation-delay: calc(var(--frame) * var(--frame_cycle) / -9);
-  }
+.cube_strip_set span {
+  animation: cube_frames var(--frame_cycle) steps(9, jump-none) infinite;
+  animation-delay: calc(var(--frame) * var(--frame_cycle) / -9);
 }
 .senses_list li {
   place-items: stretch;
@@ -214,14 +214,8 @@
   -webkit-text-stroke: 0.05em var(--button-background);
 }
 @media (prefers-reduced-motion: reduce) {
-  .first_screen > div,
-  .cube_strip_track,
-  .cube_strip_set span {
+  .first_screen > div {
     animation: none;
-  }
-
-  .cube_strip_track {
-    translate: none;
   }
 }
 
@@ -300,9 +294,7 @@
 }
 
 .eye_sheet > i:nth-of-type(5) {
-  --iris: #00c900;
-
-  color: var(--iris);
+  --iris: var(--blue);
 }
 
 .eye_sheet > i:nth-of-type(6),
@@ -565,10 +557,10 @@
   .cube_face:nth-of-type(5) {
   opacity: 1;
 }
-.record_disc {
+.record_disc::before {
   animation: spin 8s linear infinite;
 }
-.record_disc:hover {
+.record_disc:hover::before {
   animation-play-state: paused;
 }
 .letter_tiles .m-1 {
