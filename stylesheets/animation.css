@@ -128,6 +128,22 @@
     padding-right: calc(14 * var(--u));
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .poster_footer {
+    --footer-scale: 1;
+  }
+  .poster_footer .moving_line,
+  .poster_footer .credits {
+    width: 100%;
+  }
+  .poster_footer .credits {
+    flex-wrap: wrap;
+    padding: calc(12 * var(--u));
+  }
+  .poster_footer .credits[aria-hidden="true"] {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .moving_line,
   .cube_strip_track {
@@ -183,7 +199,6 @@
   background: var(--button-background);
   border: none;
   padding: 0;
-  cursor: pointer;
   transition:
     background-color 0.15s,
     color 0.15s;
@@ -230,10 +245,6 @@
 .memory_dots,
 .lab_grid {
   overflow: hidden;
-}
-.memory_dots span,
-.eye_sheet i {
-  cursor: pointer;
 }
 .eye_sheet {
   position: absolute;
