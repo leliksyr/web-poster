@@ -145,7 +145,9 @@
 
   .gallery_art {
     grid-template-columns: 212fr 212fr 326fr;
-    aspect-ratio: 752 / 713;
+    width: 100%;
+    height: calc(713 * var(--u));
+    aspect-ratio: auto;
   }
 
   .gallery_record img {
@@ -169,8 +171,8 @@
   }
 
   .first_screen {
-    --hero-grid-left: calc(16 * var(--u));
     --hero-grid-width: calc(327 * var(--u));
+    --hero-grid-left: calc((100% - var(--hero-grid-width)) / 2);
     --hero-column: calc(var(--hero-grid-width) / 8);
     --hero-row: calc(18 * var(--u));
     --hero-grid-top: calc(9 * var(--u));
@@ -380,7 +382,7 @@
 
   .gallery_art {
     grid-template-columns: 93.044fr 93.044fr 140.354fr;
-    aspect-ratio: 351 / 332;
+    height: calc(332 * var(--u));
   }
 
   .gallery_record img {

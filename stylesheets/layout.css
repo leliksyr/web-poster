@@ -367,6 +367,7 @@ body {
 .cube_strip {
   --cube_slot: calc(169 * var(--u));
   --cube_height: calc(var(--cube_slot) * 92 / 170);
+  --cube_set_width: calc(9 * var(--cube_slot));
   --frame_cycle: 1.8s;
 
   display: grid;
@@ -379,7 +380,14 @@ body {
 .cube_strip_track,
 .cube_strip_set {
   display: flex;
-  width: max-content;
+}
+
+.cube_strip_track {
+  width: calc(2 * var(--cube_set_width));
+}
+
+.cube_strip_set {
+  flex: 0 0 var(--cube_set_width);
 }
 
 .cube_strip_set span {

@@ -151,10 +151,15 @@
     animation: travel_right var(--duration) linear infinite;
   }
 }
-.cube_strip:hover .cube_strip_track,
-.cube_strip:hover .cube_strip_set span,
 .poster_footer:hover .moving_line {
   animation-play-state: paused;
+}
+
+@media (any-hover: hover) {
+  .cube_strip:hover .cube_strip_track,
+  .cube_strip:hover .cube_strip_set span {
+    animation-play-state: paused;
+  }
 }
 .cube_face {
   opacity: 0;
